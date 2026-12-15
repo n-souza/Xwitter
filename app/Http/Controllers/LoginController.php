@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\LoginRequest;
+use App\Services\AuthService;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class LoginController extends Controller
+{
+    public function show(): View
+    {
+        return view('login');
+    }
+
+    public function store(LoginRequest $request, AuthService $authService)
+    {
+        if (! $authService->authenticate($request->toDto())) {
+            return back()->with('erro', 'Email ou senha invalidos');
+        }
+
+        return redirect()->route('painel');
+    }
+
+    public function destroy(Request $request)
+    {
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
+    }
+}
