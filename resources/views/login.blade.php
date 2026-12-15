@@ -1,22 +1,44 @@
-@if ($errors->any())
-    <ul style="color: red">
-        @foreach ($errors->all() as $erro)
-            <li>{{ $erro }}</li>
-        @endforeach
-    </ul>
-@endif
+@extends('layouts.app')
+@section('titulo', 'Entrar')
 
-@if (session('erro'))
-    <p style="color: red">{{ session('erro') }}</p>
-@endif
+@section('conteudo')
+    <div class="page-header">
+        <h1>Entrar</h1>
+        <p>Acesse sua conta para continuar.</p>
+    </div>
 
-<form action="{{ route('login.store') }}" method="post">
-    @csrf
-    <label>E-mail</label>
-    <input type="email" name="email" value="{{ old('email') }}">
+    <div class="card form-card">
+        @if ($errors->any())
+            <div class="alert alert-error">
+                <ul>
+                    @foreach ($errors->all() as $erro)
+                        <li>{{ $erro }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-    <label>Senha</label>
-    <input type="password" name="password">
+        @if (session('erro'))
+            <div class="alert alert-error">
+                <p>{{ session('erro') }}</p>
+            </div>
+        @endif
 
-    <button type="submit">Entrar</button>
-</form>
+        <form action="{{ route('login.store') }}" method="post">
+            @csrf
+            <div class="field">
+                <label for="email">E-mail</label>
+                <input class="input" type="email" id="email" name="email" value="{{ old('email') }}" placeholder="voce@exemplo.com" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Senha</label>
+                <input class="input" type="password" id="password" name="password" placeholder="Sua senha" required>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Entrar</button>
+            </div>
+        </form>
+    </div>
+@endsection

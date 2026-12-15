@@ -1,11 +1,18 @@
 @extends('layouts.app')
 @section('titulo', 'Painel')
 @section('conteudo')
-    <h1>Painel</h1>
-    <p>Logado como: {{ session('usuario') }}</p>
+    <div class="page-header">
+        <h1>Painel</h1>
+        <p>Bem-vindo de volta.</p>
+    </div>
 
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit">Sair</button>
-    </form>
+    <div class="card">
+        <p>Logado como: <strong>{{ session('usuario') }}</strong></p>
+        <div class="form-actions">
+            <form method="POST" action="{{ route('logout') }}" class="inline-form">
+                @csrf
+                <button type="submit" class="btn btn-ghost">Sair</button>
+            </form>
+        </div>
+    </div>
 @endsection
