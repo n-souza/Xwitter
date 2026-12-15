@@ -24,6 +24,12 @@
             </div>
         @endif
 
+        @if (session('status'))
+            <div class="alert alert-success" data-auto-dismiss="4000">
+                <p>{{ session('status') }}</p>
+            </div>
+        @endif
+
         <form action="{{ route('login.store') }}" method="post">
             @csrf
             <div class="field">

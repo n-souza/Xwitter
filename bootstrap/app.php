@@ -31,7 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
         $exceptions->report(function (Throwable $e): void {
-            if ($e instanceof \RuntimeException) {
+            if ($e instanceof RuntimeException) {
                 logger()->info('runtime_error_reportado', ['mensagem' => $e->getMessage()]);
             }
         });
