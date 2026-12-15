@@ -181,7 +181,13 @@ small { color: var(--muted); }
 .comment-author { color: #e9ddfb; font-size: 0.95rem; }
 .comment-time { color: var(--muted); font-size: 0.8rem; }
 .comment-body { margin: 0; color: #dcd2ea; white-space: pre-wrap; }
-.comment-actions { margin-top: 0.75rem; }
+.comment-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
 
 .empty-state {
     padding: 1.5rem; text-align: center; color: var(--muted);

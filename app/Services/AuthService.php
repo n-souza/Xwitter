@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\DTOs\LoginDto;
 use App\Repositories\Contracts\UserRepositoryInterface;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthService
@@ -29,6 +30,8 @@ class AuthService
         session()->put('usuario', $user->email);
         session()->put('user_id', $user->id);
         session()->put('role', $user->role->value);
+
+        Auth::login($user);
 
         return true;
     }

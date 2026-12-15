@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\UserRole;
 use App\Repositories\Contracts\PostRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
@@ -22,16 +21,13 @@ class PostController extends Controller
 
         $comments = $post->comments()->with('user')->latest()->limit(20)->get();
 
-        $isAdmin = session('role') === UserRole::Admin->value;
-
         defer(function () use ($post) {
             Log::info('post_visualizado', ['post_id' => $post->id]);
         });
 
         return view('post', [
             'post' => $post,
-            'comments' => $comments,
-            'isAdmin' => $isAdmin]);
+            'comments' => $comments]);
     }
 
     public function apiShow(): JsonResponse

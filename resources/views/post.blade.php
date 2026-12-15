@@ -28,15 +28,15 @@
                         <small class="comment-time">{{ $comment->created_at->format('d/m/Y H:i') }}</small>
                     </div>
                     <p class="comment-body">{{ $comment->body }}</p>
-                    @if ($isAdmin)
+                    @can('delete', $comment)
                         <div class="comment-actions">
-                            <form action="{{ route('comments.destroy', $comment) }}" method="POST" data-confirm="Tem certeza que deseja apagar este comentário?">
+                            <form action="{{ route('comments.destroy', $comment) }}" method="POST" data-confirm="Tem certeza que deseja apagar este comentario?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">Apagar</button>
                             </form>
                         </div>
-                    @endif
+                    @endcan
                 </div>
             @empty
                 <p class="empty-state">Nenhum comentário ainda. Seja o primeiro!</p>

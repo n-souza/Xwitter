@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\UserRole;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ForgotPasswordController;
@@ -29,15 +28,16 @@ Route::post('/redefinir-senha', [ResetPasswordController::class, 'store'])->name
 Route::middleware(['auth.check', 'account.status'])->group(function () {
     Route::get('/painel', [PainelController::class, 'index'])->name('painel');
 
-    Route::get('/admin', [AdminController::class, 'index'])
-        ->middleware('check.role:admin')
-        ->name('admin');
+    Route::get('/admin/usuarios/{user}/editar', [AdminController::class, 'edit'])->name('admin.users.edit');
+    Route::put('/admin/usuarios/{user}', [AdminController::class, 'update'])->name('admin.users.update');
+
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+    Route::post('/admin/usuarios/{user}/status', [AdminController::class,
+    'toggleActive'])->name('admin.users.toggle');
 
     Route::post('/comentarios', [CommentController::class, 'store'])->name('comments.store');
 
-    Route::delete('/comentarios/{comment}', [CommentController::class, 'destroy'])
-        ->middleware('check.role:'.UserRole::Admin->value)
-        ->name('comments.destroy');
+    Route::delete('/comentarios/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });
 
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');

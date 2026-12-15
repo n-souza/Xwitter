@@ -33,6 +33,8 @@ class CommentController extends Controller
 
     public function destroy(Comment $comment): RedirectResponse
     {
+        $this->authorize('delete', $comment);
+
         $this->commentService->delete($comment);
 
         return redirect()->route('home')->with('status', 'Comentario apagado.');

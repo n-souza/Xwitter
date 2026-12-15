@@ -8,7 +8,7 @@
     </div>
 
     <div class="card form-card">
-        @if ($errors->any())
+         @if ($errors->any())
             <div class="alert alert-error">
                 <ul>
                     @foreach ($errors->all() as $erro)
@@ -16,7 +16,6 @@
                     @endforeach
                 </ul>
             </div>
-    </div>
         @endif
 
         @if (session('erro'))
