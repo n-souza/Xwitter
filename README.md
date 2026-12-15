@@ -2,108 +2,111 @@
 
 Aplicação web em Laravel para estudo de autenticação, autorização por perfil e controle de acesso.
 
-O projeto simula um pequeno sistema com login por sessão, área autenticada, painel administrativo e um post único com comentários (estilo "Xwitter").
+O projeto simula um pequeno sistema com login por sessão, área autenticada, painel administrativo e uma página inicial com post único e comentários.
+
+## Sobre o projeto
+
+O **Xwitter** foi criado como projeto de prática para explorar conceitos comuns em aplicações web, como:
+
+- autenticação manual com sessão;
+- controle de acesso por perfil (papel/role);
+- proteção de rotas com middlewares;
+- organização em camadas (Controllers, Requests, DTOs, Services, Repositories);
+- operações simples de CRUD (comentários).
 
 ## Funcionalidades
 
 - Login e logout com autenticação baseada em sessão.
 - Controle de acesso por perfil (`admin` e `user`).
-- Bloqueio de acesso para contas inativas.
-- Painel autenticado (`/painel`) para usuários logados.
-- Área administrativa (`/admin`) restrita a administradores.
-- Post único na página inicial com listagem de comentários.
+- Bloqueio de acesso para contas inativas (sessão invalidada quando a conta deixa de estar ativa).
+- Página inicial com um post fixo e listagem de comentários.
 - Criação de comentários por usuários autenticados.
 - Remoção de comentários restrita a administradores.
+- Painel autenticado (`/painel`) para usuários logados.
+- Área administrativa (`/admin`) restrita a administradores.
 - Endpoint JSON do post em `/api/post`.
-- Middlewares para log de requisições, verificação de autenticação, verificação de perfil, status da conta e modo de manutenção.
+- Middlewares para log de requisições, autenticação, verificação de perfil, status da conta e modo de manutenção.
 
-## Stack
+## Tecnologias
 
 - PHP 8.3+
 - Laravel 13
-- SQLite (padrão)
+- SQLite (configuração padrão)
 - Vite
 - Tailwind CSS 4
 - PHPUnit
 
-## Estrutura (visão geral)
+## Estrutura do projeto
 
-- `app/Http/Controllers` — controllers HTTP.
-- `app/Http/Middleware` — regras de acesso, status da conta, manutenção e log.
-- `app/Http/Requests` — validação de entrada (login/comentário).
-- `app/DTOs` — objetos de transporte de dados.
-- `app/Services` — regras de autenticação/comentários.
-- `app/Repositories` — acesso a dados (com interfaces/contratos).
-- `app/Enums` — enum de perfis (`UserRole`).
-- `routes/web.php` — rotas da aplicação.
-- `resources/views` — telas Blade.
-- `database/migrations` / `database/seeders` — estrutura e dados iniciais.
+```text
+app/
+  DTOs/                 # Objetos de transporte de dados
+  Enums/                # Enum de perfis (UserRole)
+  Http/
+    Controllers/        # Controllers HTTP
+    Middleware/         # Autenticação, autorização, status da conta, etc.
+    Requests/           # Validação de dados de entrada
+  Models/               # Models Eloquent (User, Post, Comment)
+  Repositories/         # Acesso a dados (com contratos/interfaces)
+  Services/             # Regras de negócio (auth/comentários)
+database/
+  migrations/           # Estrutura do banco
+  seeders/              # Dados iniciais
+resources/
+  views/                # Telas Blade
+routes/
+  web.php               # Rotas da aplicação
+```
 
-## Requisitos
+## Como executar localmente
+
+### Pré-requisitos
 
 - PHP 8.3 ou superior
 - Composer
 - Node.js e npm
 - Extensão PDO SQLite habilitada (ou outro banco configurado no `.env`)
 
-## Instalação
-
-### Opção 1: script de setup
+### 1. Instalar dependências e preparar o ambiente
 
 ```bash
 composer run setup
 ```
 
-Esse script instala dependências PHP/JS, cria o `.env` (se necessário), gera a chave da aplicação, executa migrations e faz o build dos assets.
+Esse comando instala dependências PHP/JS, cria o `.env` (se necessário), gera a chave da aplicação, executa as migrations e gera os assets.
 
-### Opção 2: passo a passo
-
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-npm install
-npm run build
-```
-
-No Windows PowerShell, se precisar criar o `.env` manualmente:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-## Banco de dados e seed
-
-O projeto usa SQLite por padrão (`DB_CONNECTION=sqlite`).
-
-Após as migrations, popule os dados iniciais:
+### 2. Popular o banco com dados iniciais (opcional, recomendado)
 
 ```bash
 php artisan db:seed
 ```
 
-Usuários criados pelo seeder:
+O seeder cria dois usuários de exemplo e o post inicial da página.
 
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Admin | `admin@email.teste` | `senh@123` |
-| Usuário | `user@email.teste` | `senh@123` |
+### 3. Iniciar a aplicação
 
-O seeder também cria o post inicial exibido na home.
-
-## Executando o projeto
-
-Em ambiente de desenvolvimento:
+Em um terminal:
 
 ```bash
 php artisan serve
+```
+
+Em outro terminal (para desenvolvimento frontend):
+
+```bash
 npm run dev
 ```
 
 Acesse: `http://localhost:8000`
 
-> Observação: o `composer.json` também possui o script `composer run dev`, que executa o comando de desenvolvimento configurado no projeto.
+## Usuários de exemplo (seeder)
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Admin | `admin@email.teste` | `123456` |
+| Usuário | `user@email.teste` | `123456` |
+
+> Essas credenciais são apenas para ambiente local/desenvolvimento.
 
 ## Rotas principais
 
@@ -121,7 +124,7 @@ Acesse: `http://localhost:8000`
 
 ## Testes
 
-Execute:
+Para executar a suíte de testes:
 
 ```bash
 php artisan test
@@ -133,33 +136,8 @@ Ou:
 composer test
 ```
 
-## Deploy no Render (Docker)
-
-O repositório inclui um `Dockerfile` e um `.dockerignore` para deploy no Render.
-
-1. Crie um **Web Service** no Render apontando para este repositório (ambiente Docker).
-2. Configure as variáveis de ambiente no Render:
-
-   - `APP_NAME=AccessControl`
-   - `APP_ENV=production`
-   - `APP_KEY=` (gere localmente com `php artisan key:generate --show` e cole o valor)
-   - `APP_DEBUG=false`
-   - `APP_URL=https://<seu-servico>.onrender.com`
-   - `DB_CONNECTION=sqlite`
-   - `SESSION_DRIVER=database`
-   - `CACHE_STORE=database`
-   - `QUEUE_CONNECTION=database`
-   - `LOG_CHANNEL=stderr`
-   - `LOG_LEVEL=info`
-
-3. Faça o deploy.
-
-**Observações importantes:**
-- O container executa `php artisan migrate --force` e `php artisan db:seed --force` ao iniciar.
-- Como o projeto usa SQLite em arquivo local no container, **os dados são perdidos** a cada deploy/restart (filesystem efêmero do Render), a menos que você use um disco persistente e ajuste o caminho do banco.
-- O comando de inicialização usa a porta definida pelo Render (`$PORT`).
-
 ## Observações
 
-- A autenticação deste projeto é feita manualmente via sessão (não usa o guard padrão do Laravel para login).
-- O projeto está em formato de estudo/prática, com foco em conceitos de controle de acesso e organização em camadas.
+- A autenticação deste projeto é feita manualmente via sessão (não utiliza o fluxo padrão de autenticação do Laravel com guard).
+- O projeto tem finalidade educacional, com foco em controle de acesso e organização de código.
+- O banco padrão é SQLite, mas pode ser adaptado para outros bancos via configuração do `.env`.
