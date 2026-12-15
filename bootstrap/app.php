@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->prepend(LogRequests::class);
         $middleware->appendToGroup('web', CheckMaintenance::class);
         $middleware->alias([
