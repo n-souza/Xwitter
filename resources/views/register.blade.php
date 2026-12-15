@@ -49,5 +49,6 @@
                 <button class="btn" type="submit">Cadastrar</button>
             </div>
         </form>
+        <p class="auth-note"><a href="{{ route('login') }}">Voltar para o login</a></p>
     </div>
 @endsection

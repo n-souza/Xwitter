@@ -16,6 +16,7 @@
                     @endforeach
                 </ul>
             </div>
+    </div>
         @endif
 
         @if (session('erro'))
@@ -46,5 +47,12 @@
                 <button class="btn" type="submit">Entrar</button>
             </div>
         </form>
+
+        <div class="auth-note">
+            <a href="{{ route('password.request') }}">Esqueci a senha</a>
+            <span aria-hidden="true"> · </span>
+            <a href="{{ route('register') }}">Criar conta</a>
+        </div>
+
     </div>
 @endsection
