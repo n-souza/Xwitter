@@ -1,4 +1,4 @@
-# AccessControl
+# Xwitter
 
 Aplicação web em Laravel para estudo de autenticação, autorização por perfil e controle de acesso.
 
