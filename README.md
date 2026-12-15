@@ -87,8 +87,8 @@ Usuários criados pelo seeder:
 
 | Perfil | E-mail | Senha |
 |---|---|---|
-| Admin | `admin@email.teste` | `123456` |
-| Usuário | `user@email.teste` | `123456` |
+| Admin | `admin@email.teste` | `senh@123` |
+| Usuário | `user@email.teste` | `senh@123` |
 
 O seeder também cria o post inicial exibido na home.
 
@@ -132,6 +132,32 @@ Ou:
 ```bash
 composer test
 ```
+
+## Deploy no Render (Docker)
+
+O repositório inclui um `Dockerfile` e um `.dockerignore` para deploy no Render.
+
+1. Crie um **Web Service** no Render apontando para este repositório (ambiente Docker).
+2. Configure as variáveis de ambiente no Render:
+
+   - `APP_NAME=AccessControl`
+   - `APP_ENV=production`
+   - `APP_KEY=` (gere localmente com `php artisan key:generate --show` e cole o valor)
+   - `APP_DEBUG=false`
+   - `APP_URL=https://<seu-servico>.onrender.com`
+   - `DB_CONNECTION=sqlite`
+   - `SESSION_DRIVER=database`
+   - `CACHE_STORE=database`
+   - `QUEUE_CONNECTION=database`
+   - `LOG_CHANNEL=stderr`
+   - `LOG_LEVEL=info`
+
+3. Faça o deploy.
+
+**Observações importantes:**
+- O container executa `php artisan migrate --force` e `php artisan db:seed --force` ao iniciar.
+- Como o projeto usa SQLite em arquivo local no container, **os dados são perdidos** a cada deploy/restart (filesystem efêmero do Render), a menos que você use um disco persistente e ajuste o caminho do banco.
+- O comando de inicialização usa a porta definida pelo Render (`$PORT`).
 
 ## Observações
 

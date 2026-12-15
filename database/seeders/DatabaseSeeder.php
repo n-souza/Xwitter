@@ -19,21 +19,25 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::create([
-            'name' => 'Administrador',
-            'email' => 'admin@email.teste',
-            'password' => '123456',
-            'role' => UserRole::Admin,
-            'active' => true,
-        ]);
+        User::query()->firstOrCreate(
+            ['email' => 'admin@email.teste'],
+            [
+                'name' => 'Administrador',
+                'password' => 'senh@123',
+                'role' => UserRole::Admin,
+                'active' => true,
+            ]
+        );
 
-        User::create([
-            'name' => 'Usuario',
-            'email' => 'user@email.teste',
-            'password' => '123456',
-            'role' => UserRole::User,
-            'active' => true,
-        ]);
+        User::query()->firstOrCreate(
+            ['email' => 'user@email.teste'],
+            [
+                'name' => 'Usuario',
+                'password' => 'senh@123',
+                'role' => UserRole::User,
+                'active' => true,
+            ]
+        );
 
         if (Post::query()->count() === 0) {
             Post::create([
