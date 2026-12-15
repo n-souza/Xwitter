@@ -1,58 +1,139 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AccessControl
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicação web em Laravel para estudo de autenticação, autorização por perfil e controle de acesso.
 
-## About Laravel
+O projeto simula um pequeno sistema com login por sessão, área autenticada, painel administrativo e um post único com comentários (estilo "Xwitter").
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Funcionalidades
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Login e logout com autenticação baseada em sessão.
+- Controle de acesso por perfil (`admin` e `user`).
+- Bloqueio de acesso para contas inativas.
+- Painel autenticado (`/painel`) para usuários logados.
+- Área administrativa (`/admin`) restrita a administradores.
+- Post único na página inicial com listagem de comentários.
+- Criação de comentários por usuários autenticados.
+- Remoção de comentários restrita a administradores.
+- Endpoint JSON do post em `/api/post`.
+- Middlewares para log de requisições, verificação de autenticação, verificação de perfil, status da conta e modo de manutenção.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Stack
 
-## Learning Laravel
+- PHP 8.3+
+- Laravel 13
+- SQLite (padrão)
+- Vite
+- Tailwind CSS 4
+- PHPUnit
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Estrutura (visão geral)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `app/Http/Controllers` — controllers HTTP.
+- `app/Http/Middleware` — regras de acesso, status da conta, manutenção e log.
+- `app/Http/Requests` — validação de entrada (login/comentário).
+- `app/DTOs` — objetos de transporte de dados.
+- `app/Services` — regras de autenticação/comentários.
+- `app/Repositories` — acesso a dados (com interfaces/contratos).
+- `app/Enums` — enum de perfis (`UserRole`).
+- `routes/web.php` — rotas da aplicação.
+- `resources/views` — telas Blade.
+- `database/migrations` / `database/seeders` — estrutura e dados iniciais.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Requisitos
 
-## Agentic Development
+- PHP 8.3 ou superior
+- Composer
+- Node.js e npm
+- Extensão PDO SQLite habilitada (ou outro banco configurado no `.env`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalação
+
+### Opção 1: script de setup
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer run setup
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Esse script instala dependências PHP/JS, cria o `.env` (se necessário), gera a chave da aplicação, executa migrations e faz o build dos assets.
 
-## Contributing
+### Opção 2: passo a passo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+```
 
-## Code of Conduct
+No Windows PowerShell, se precisar criar o `.env` manualmente:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+Copy-Item .env.example .env
+```
 
-## Security Vulnerabilities
+## Banco de dados e seed
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+O projeto usa SQLite por padrão (`DB_CONNECTION=sqlite`).
 
-## License
+Após as migrations, popule os dados iniciais:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan db:seed
+```
+
+Usuários criados pelo seeder:
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Admin | `admin@email.teste` | `123456` |
+| Usuário | `user@email.teste` | `123456` |
+
+O seeder também cria o post inicial exibido na home.
+
+## Executando o projeto
+
+Em ambiente de desenvolvimento:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+Acesse: `http://localhost:8000`
+
+> Observação: o `composer.json` também possui o script `composer run dev`, que executa o comando de desenvolvimento configurado no projeto.
+
+## Rotas principais
+
+| Método | Rota | Acesso | Descrição |
+|---|---|---|---|
+| GET | `/` | Público | Exibe o post e comentários |
+| GET | `/api/post` | Público | Retorna o post em JSON |
+| GET | `/login` | Público | Tela de login |
+| POST | `/login` | Público | Autentica o usuário |
+| POST | `/logout` | Autenticado | Encerra a sessão |
+| GET | `/painel` | Autenticado | Painel do usuário |
+| GET | `/admin` | Admin | Área administrativa |
+| POST | `/comentarios` | Autenticado | Cria comentário |
+| DELETE | `/comentarios/{comment}` | Admin | Remove comentário |
+
+## Testes
+
+Execute:
+
+```bash
+php artisan test
+```
+
+Ou:
+
+```bash
+composer test
+```
+
+## Observações
+
+- A autenticação deste projeto é feita manualmente via sessão (não usa o guard padrão do Laravel para login).
+- O projeto está em formato de estudo/prática, com foco em conceitos de controle de acesso e organização em camadas.
