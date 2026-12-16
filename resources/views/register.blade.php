@@ -1,9 +1,9 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('titulo', 'Cadastro')
 @section('conteudo')
     <div class="page-header">
         <h1>Cadastrar-se</h1>
-        <p>Preencha os dados para se cadastrar</p>
+        <p>Preencha os dados para se cadastrar.</p>
     </div>
 
     <div class="card form-card">
@@ -27,26 +27,26 @@
             @csrf
             <div class="field">
                 <label for="name">Nome</label>
-                <input class="input" type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Seu nome" required>
+                <input class="input" type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Seu nome" autocomplete="name" required>
             </div>
 
             <div class="field">
                 <label for="email">E-mail</label>
-                <input class="input" type="email" id="email" name="email" value="{{ old('email') }}" placeholder="voce@exemplo.com" required>
+                <input class="input" type="email" id="email" name="email" value="{{ old('email') }}" placeholder="voce@exemplo.com" autocomplete="email" required>
             </div>
 
             <div class="field">
                 <label for="password">Senha</label>
-                <input class="input" type="password" id="password" name="password" placeholder="Sua senha" required>
+                <input class="input" type="password" id="password" name="password" placeholder="Sua senha" autocomplete="new-password" required>
             </div>
 
             <div class="field">
                 <label for="password_confirmation">Confirmar senha</label>
-                <input class="input" type="password" id="password_confirmation" name="password_confirmation" placeholder="Repita a senha" required>
+                <input class="input" type="password" id="password_confirmation" name="password_confirmation" placeholder="Repita a senha" autocomplete="new-password" required>
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Cadastrar</button>
+                <button class="btn btn-primary" type="submit">Cadastrar</button>
             </div>
         </form>
         <p class="auth-note"><a href="{{ route('login') }}">Voltar para o login</a></p>

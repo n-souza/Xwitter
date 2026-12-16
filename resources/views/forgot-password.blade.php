@@ -1,9 +1,9 @@
-@extends('layouts.app')
-@section('titulo', 'Esqueci Senha')
+﻿@extends('layouts.app')
+@section('titulo', 'Esqueci senha')
 @section('conteudo')
     <div class="page-header">
         <h1>Esqueci a senha</h1>
-        <p>Informe seu e-mail para receber um link de redefinicao.</p>
+        <p>Informe seu e-mail para receber um link de redefinição.</p>
     </div>
 
     <div class="card form-card">
@@ -27,11 +27,11 @@
             @csrf
             <div class="field">
                 <label for="email">E-mail</label>
-                <input class="input" type="email" id="email" name="email" value="{{ old('email') }}" placeholder="voce@exemplo.com" required>
+                <input class="input" type="email" id="email" name="email" value="{{ old('email') }}" placeholder="voce@exemplo.com" autocomplete="email" required>
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Enviar link</button>
+                <button class="btn btn-primary" type="submit">Enviar link</button>
             </div>
         </form>
 

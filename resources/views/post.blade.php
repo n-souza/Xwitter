@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('titulo', 'Post')
 
@@ -65,7 +65,7 @@
                     <textarea class="textarea" id="body" name="body" rows="3" placeholder="Escreva seu comentário..." data-autoresize>{{ old('body') }}</textarea>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn">Comentar</button>
+                    <button type="submit" class="btn btn-primary">Comentar</button>
                 </div>
             </form>
         @else

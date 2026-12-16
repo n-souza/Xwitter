@@ -39,7 +39,7 @@
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Entrar</button>
+                <button class="btn btn-primary" type="submit">Entrar</button>
             </div>
         </form>
 

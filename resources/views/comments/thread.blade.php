@@ -1,4 +1,4 @@
-<div class="comment @if ($comment->parent_id) reply @endif">
+﻿<div class="comment @if ($comment->parent_id) reply @endif">
     @if ($comment->is_deleted)
         <p class="comment-body removed-note">[comentário removido]</p>
     @else
@@ -34,7 +34,7 @@
                     </div>
 
                     <div class="form-actions">
-                        <button class="btn" type="submit">Responder</button>
+                        <button class="btn btn-primary" type="submit">Responder</button>
                     </div>
                 </form>
             </details>

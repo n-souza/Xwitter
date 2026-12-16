@@ -25,12 +25,12 @@
 
             <div class="field">
                 <label for="name">Nome</label>
-                <input class="input" id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required>
+                <input class="input" id="name" name="name" type="text" value="{{ old('name', $user->name) }}" autocomplete="name" required>
             </div>
 
             <div class="field">
                 <label for="email">E-mail</label>
-                <input class="input" id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required>
+                <input class="input" id="email" name="email" type="email" value="{{ old('email', $user->email) }}" autocomplete="email" required>
             </div>
 
             <div class="field">
@@ -46,16 +46,16 @@
 
             <div class="field">
                 <label for="password">Nova senha (opcional)</label>
-                <input class="input" id="password" name="password" type="password">
+                <input class="input" id="password" name="password" type="password" autocomplete="new-password">
             </div>
 
             <div class="field">
                 <label for="password_confirmation">Confirmar nova senha</label>
-                <input class="input" id="password_confirmation" name="password_confirmation" type="password">
+                <input class="input" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Salvar alterações</button>
+                <button class="btn btn-primary" type="submit">Salvar alterações</button>
                 <a class="btn btn-ghost" href="{{ route('admin.users.index') }}">Cancelar</a>
             </div>
         </form>

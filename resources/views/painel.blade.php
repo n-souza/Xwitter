@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('titulo', 'Painel')
 @section('conteudo')
     <div class="page-header">

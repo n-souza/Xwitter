@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('titulo', 'Nova senha')
 @section('conteudo')
     <div class="page-header">
@@ -25,16 +25,16 @@
 
             <div class="field">
                 <label for="password">Nova senha</label>
-                <input class="input" type="password" id="password" name="password" placeholder="Sua nova senha" required>
+                <input class="input" type="password" id="password" name="password" placeholder="Sua nova senha" autocomplete="new-password" required>
             </div>
 
             <div class="field">
                 <label for="password_confirmation">Confirmar nova senha</label>
-                <input class="input" type="password" id="password_confirmation" name="password_confirmation" placeholder="Repita a nova senha" required>
+                <input class="input" type="password" id="password_confirmation" name="password_confirmation" placeholder="Repita a nova senha" autocomplete="new-password" required>
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Salvar nova senha</button>
+                <button class="btn btn-primary" type="submit">Salvar nova senha</button>
             </div>
         </form>
 

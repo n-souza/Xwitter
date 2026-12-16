@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8">
@@ -12,14 +12,14 @@
     <div class="app-shell">
         <header class="site-header">
             <div class="container header-inner">
-                <a class="brand" href="{{ route('home') }}">
-                    <span class="brand-mark">X</span>
+                <a class="brand" href="{{ route('home') }}" aria-label="Página inicial do Xwitter">
+                    <span class="brand-mark" aria-hidden="true">X</span>
                     <span class="brand-name">Xwitter</span>
                 </a>
 
-                <nav class="header-nav">
+                <nav class="header-nav" aria-label="Navegação principal">
                     @if (session()->has('user_id'))
-                        <span class="user-badge">{{ session('usuario') }}</span>
+                        <span class="user-badge" title="{{ session('usuario') }}">{{ session('usuario') }}</span>
                         <a class="btn btn-ghost btn-sm" href="{{ route('painel') }}">Painel</a>
                         @if (session('role') === 'admin')
                             <a class="btn btn-ghost btn-sm" href="{{ route('admin') }}">Admin</a>
@@ -41,7 +41,7 @@
 
         <footer class="site-footer">
             <div class="container">
-                <small>© {{ date('Y') }} Xwitter</small>
+                <small> Natália de Souza &copy; {{ date('Y') }} Xwitter</small>
             </div>
         </footer>
     </div>

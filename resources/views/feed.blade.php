@@ -20,9 +20,9 @@
         </div>
     @endif
 
-    <div class="comments-list">
+    <div class="comments-list" aria-label="Lista de posts">
         @forelse ($posts as $post)
-            <a class="post-card card" href="{{ route('posts.show', $post) }}">
+            <a class="post-card card" href="{{ route('posts.show', $post) }}" aria-label="Abrir post de {{ $post->user?->name ?? 'Usuário removido' }}">
                 <p class="post-body">{{ $post->body }}</p>
                 @if ($post->imageUrl())
                     <img class="post-image" src="{{ $post->imageUrl() }}" alt="Imagem do post" loading="lazy">
