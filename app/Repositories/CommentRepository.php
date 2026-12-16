@@ -22,7 +22,7 @@ class CommentRepository implements CommentRepositoryInterface
 
     public function delete(Comment $comment): void
     {
-        if($comment->replies()->exists()){
+        if ($comment->replies()->exists()) {
             $comment->is_deleted = true;
             $comment->body = '';
             $comment->save();

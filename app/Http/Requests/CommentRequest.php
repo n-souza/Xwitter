@@ -24,6 +24,7 @@ class CommentRequest extends FormRequest
     public function rules(): array
     {
         $post = $this->route('post');
+
         return [
             'body' => ['required', 'string', 'max:280'],
             'parent_id' => [

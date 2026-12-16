@@ -1,10 +1,11 @@
-@extends('layouts.app')
-@section('titulo', 'Acesso Negado')
+﻿@extends('layouts.app')
+
+@section('titulo', 'Acesso negado')
+
 @section('conteudo')
-    <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
-        <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.5rem;">ERRO</p>
-        <h1 style="font-size: 3rem; margin-bottom: 0.5rem; color: #c4b5fd;">403</h1>
-        <p class="muted" style="margin-bottom: 1.5rem;">{{ $exception->getMessage() ?: 'Você não tem permissão.' }}</p>
-        <a class="btn" href="{{ route('home') }}">Voltar para a Home</a>
+    <div class="card">
+        <h1 style="margin-bottom: 0.5rem;">Acesso negado</h1>
+        <p class="muted" style="margin-bottom: 1.5rem;">{{ $exception->getMessage() ?: 'Você não tem permissão para acessar esta página.' }}</p>
+        <a class="btn btn-ghost" href="{{ route('painel') }}">Voltar ao painel</a>
     </div>
 @endsection

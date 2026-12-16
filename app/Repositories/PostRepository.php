@@ -9,11 +9,6 @@ use Illuminate\Database\Eloquent\Collection;
 
 class PostRepository implements PostRepositoryInterface
 {
-    public function current(): ?Post
-    {
-        return Post::query()->first();
-    }
-
     public function all(): Collection
     {
         return Post::query()
@@ -28,11 +23,12 @@ class PostRepository implements PostRepositoryInterface
         return Post::query()->with('user')->find($id);
     }
 
-    public function create(User $user, string $body): Post
+    public function create(User $user, string $body, ?string $imagePath = null): Post
     {
         return Post::create([
             'user_id' => $user->id,
             'body' => $body,
+            'image_path' => $imagePath,
         ]);
     }
 

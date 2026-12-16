@@ -1,11 +1,11 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
-@section('titulo', 'Área Admin')
+@section('titulo', 'Administração')
 
 @section('conteudo')
     <div class="page-header">
-        <h1>Área do administrador</h1>
-        <p>Gerencie os usuários cadastrados.</p>
+        <h1>Administração de usuários</h1>
+        <p>Gerencie contas, papéis e status de acesso.</p>
     </div>
 
     @if (session('status'))
@@ -22,33 +22,36 @@
 
         <div class="comments-list">
             @forelse ($users as $usuario)
-                <div class="comment">
+                <article class="comment">
                     <div class="comment-header">
                         <strong class="comment-author">{{ $usuario->name }}</strong>
                         <small class="comment-time">{{ $usuario->email }}</small>
                     </div>
-                    <p class="muted">
+
+                    <p class="comment-body">
                         Papel: {{ $usuario->role->value }}
-                        <span aria-hidden="true"> · </span>
+                        <br>
                         Situação: {{ $usuario->active ? 'Ativo' : 'Inativo' }}
                     </p>
 
                     <div class="comment-actions">
-                        @can('update', $usuario)
-                            <a class="btn btn-ghost btn-sm" href="{{ route('admin.users.edit', $usuario) }}">Editar</a>
-                        @endcan
+                        <a class="btn btn-ghost btn-sm" href="{{ route('admin.users.edit', $usuario) }}">Editar</a>
 
-                        @can('toggleActive', $usuario)
-                            <form action="{{ route('admin.users.toggle', $usuario) }}" method="post">
+                        @if (session('user_id') !== $usuario->id)
+                            <form action="{{ route('admin.users.toggle-active', $usuario) }}" method="post">
                                 @csrf
-                                <button class="btn btn-ghost btn-sm" type="submit">
+                                @method('PATCH')
+                                <button class="btn btn-danger" type="submit">
                                     {{ $usuario->active ? 'Inativar' : 'Reativar' }}
                                 </button>
                             </form>
-                        @endcan
+                        @else
+                            <span class="muted">Sua conta</span>
+                        @endif
                     </div>
+                </article>
             @empty
-                <p class="empty-state">Nenhum usuário cadastrado.</p>
+                <p class="empty-state">Nenhum usuário encontrado.</p>
             @endforelse
         </div>
     </div>

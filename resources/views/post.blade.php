@@ -5,6 +5,9 @@
 @section('conteudo')
     <article class="card post-card">
         <p class="post-body">{{ $post->body }}</p>
+        @if ($post->imageUrl())
+            <img class="post-image" src="{{ $post->imageUrl() }}" alt="Imagem do post" loading="lazy">
+        @endif
         <small class="post-meta">
             por {{ $post->user?->name ?? 'Usuário removido' }}
             <span aria-hidden="true"> · </span>

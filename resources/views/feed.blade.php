@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('titulo', 'Feed')
 
@@ -24,6 +24,9 @@
         @forelse ($posts as $post)
             <a class="post-card card" href="{{ route('posts.show', $post) }}">
                 <p class="post-body">{{ $post->body }}</p>
+                @if ($post->imageUrl())
+                    <img class="post-image" src="{{ $post->imageUrl() }}" alt="Imagem do post" loading="lazy">
+                @endif
                 <small class="post-meta">
                     por {{ $post->user?->name ?? 'Usuário removido' }}
                     <span aria-hidden="true"> · </span>

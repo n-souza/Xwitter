@@ -17,13 +17,18 @@
             </div>
         @endif
 
-        <form action="{{ route('posts.store') }}" method="post">
+        <form action="{{ route('posts.store') }}" method="post" enctype="multipart/form-data">
             @csrf
 
             <div class="field">
                 <label for="body">Conteúdo</label>
                 <textarea class="textarea" id="body" name="body" rows="4" maxlength="280"
                           placeholder="O que você quer compartilhar?" data-autoresize>{{ old('body') }}</textarea>
+            </div>
+            
+            <div class="field">
+                <label for="image">Imagem (opcional)</label>
+                <input class="input" id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp">
             </div>
 
             <div class="form-actions">

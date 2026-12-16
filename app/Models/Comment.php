@@ -30,7 +30,7 @@ class Comment extends Model
         return $this->hasMany(Comment::class, 'parent_id')->oldest();
     }
 
-    protected function casts():array
+    protected function casts(): array
     {
         return [
             'is_deleted' => 'boolean',
