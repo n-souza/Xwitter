@@ -10,9 +10,9 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PostController::class, 'show'])->name('home');
+Route::get('/', [PostController::class, 'index'])->name('home');
 
-Route::get('/api/post', [PostController::class, 'apiShow'])->name('api.post');
+Route::get('/api/post/{post}', [PostController::class, 'apiShow'])->name('api.post');
 
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
@@ -33,11 +33,17 @@ Route::middleware(['auth.check', 'account.status'])->group(function () {
 
     Route::get('/admin', [AdminController::class, 'index'])->name('admin');
     Route::post('/admin/usuarios/{user}/status', [AdminController::class,
-    'toggleActive'])->name('admin.users.toggle');
+        'toggleActive'])->name('admin.users.toggle');
 
-    Route::post('/comentarios', [CommentController::class, 'store'])->name('comments.store');
+    Route::get('/posts/novo', [PostController::class, 'create'])->name('posts.create');
+    Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+
+    Route::post('/posts/{post}/comentarios', [CommentController::class, 'store'])->name('comments.store');
+
+    Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
 
     Route::delete('/comentarios/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });
+Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');

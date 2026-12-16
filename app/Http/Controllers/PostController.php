@@ -2,23 +2,35 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreatePostRequest;
+use App\Models\Post;
 use App\Repositories\Contracts\PostRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PostController extends Controller
 {
-    public function __construct(private PostRepositoryInterface $postRepository) {}
+    public function __construct(
+        private PostRepositoryInterface $postRepository,
+        private UserRepositoryInterface $userRepository,
+        private PostService $postService,
+    ) {}
 
-    public function show(): View
+    public function index(): View
     {
-        $post = $this->postRepository->current();
+        $posts = $this->postRepository->all();
 
-        if (! $post) {
-            abort(404);
-        }
+        return view('feed', [
+            'posts' => $posts,
+        ]);
+    }
 
+    public function show(Post $post): View
+    {
         $comments = $post->comments()->with('user')->latest()->limit(20)->get();
 
         defer(function () use ($post) {
@@ -30,17 +42,39 @@ class PostController extends Controller
             'comments' => $comments]);
     }
 
-    public function apiShow(): JsonResponse
+    public function apiShow(Post $post): JsonResponse
     {
-        $post = $this->postRepository->current();
-        if (! $post) {
-            abort(404);
-        }
-
         return response()->json([
             'id' => $post->id,
             'body' => $post->body,
             'created_at' => $post->created_at->toISOString(),
         ]);
+    }
+
+    public function create(): View
+    {
+        return view('post-create');
+    }
+
+    public function store(CreatePostRequest $request): RedirectResponse
+    {
+        $user = $this->userRepository->findById((int) $request->session()->get('user_id'));
+
+        if (! $user) {
+            abort(404);
+        }
+
+        $this->postService->create($user, $request->toDto());
+
+        return redirect()->route('home')->with('status', 'Post publicado');
+    }
+
+    public function destroy(Post $post): RedirectResponse
+    {
+        $this->authorize('delete', $post);
+
+        $this->postService->delete($post);
+
+        return redirect()->route('home')->with('status', 'Post apagado.');
     }
 }

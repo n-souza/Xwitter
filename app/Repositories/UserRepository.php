@@ -49,7 +49,7 @@ class UserRepository implements UserRepositoryInterface
         $user->email = $dto->email;
         $user->role = $dto->role;
 
-        if($dto->password!==null){
+        if ($dto->password !== null) {
             $user->password = $dto->password;
         }
 

@@ -101,6 +101,7 @@ small { color: var(--muted); }
 
 .page-header { margin-bottom: 1.5rem; }
 .page-header p { color: var(--muted); margin: 0; }
+.page-header .btn { margin-top: 0.75rem; }
 
 /* Botões */
 .btn {

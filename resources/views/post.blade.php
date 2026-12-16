@@ -1,11 +1,25 @@
 @extends('layouts.app')
 
-@section('titulo', 'Xwitter')
+@section('titulo', 'Post')
 
 @section('conteudo')
     <article class="card post-card">
         <p class="post-body">{{ $post->body }}</p>
-        <small class="post-meta">Postado em {{ $post->created_at->format('d/m/Y H:i') }}</small>
+        <small class="post-meta">
+            por {{ $post->user?->name ?? 'Usuário removido' }}
+            <span aria-hidden="true"> · </span>
+            Postado em {{ $post->created_at->format('d/m/Y H:i') }}
+        </small>
+
+        @can('delete', $post)
+            <div class="comment-actions">
+                <form action="{{ route('posts.destroy', $post) }}" method="post" data-confirm="Tem certeza que deseja apagar este post?">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">Apagar post</button>
+                </form>
+            </div>
+        @endcan
     </article>
 
     @if (session('status'))
@@ -30,7 +44,7 @@
                     <p class="comment-body">{{ $comment->body }}</p>
                     @can('delete', $comment)
                         <div class="comment-actions">
-                            <form action="{{ route('comments.destroy', $comment) }}" method="POST" data-confirm="Tem certeza que deseja apagar este comentario?">
+                            <form action="{{ route('comments.destroy', $comment) }}" method="POST" data-confirm="Tem certeza que deseja apagar este comentário?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">Apagar</button>
@@ -56,7 +70,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('comments.store') }}" method="post">
+            <form action="{{ route('comments.store', $post) }}" method="post">
                 @csrf
                 <div class="field">
                     <label for="body">Novo comentário</label>
