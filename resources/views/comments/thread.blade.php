@@ -1,6 +1,8 @@
-﻿<div class="comment @if ($comment->parent_id) reply @endif">
+﻿<div class="comment @if ($comment->parent_id) reply @endif @if ($comment->is_deleted && ! $comment->showsRemovedNote()) comment--vanished @endif">
     @if ($comment->is_deleted)
-        <p class="comment-body removed-note">[comentário removido]</p>
+        @if ($comment->showsRemovedNote())
+            <p class="comment-body removed-note">[comentário removido]</p>
+        @endif
     @else
         <div class="comment-header">
             <strong class="comment-author">{{ $comment->user->name }}</strong>
@@ -19,7 +21,7 @@
             </div>
         @endcan
 
-        @if (session()->has('user_id'))
+        @if (auth()->check())
             <details class="reply-box">
                 <summary class="btn btn-ghost btn-sm">Responder</summary>
 

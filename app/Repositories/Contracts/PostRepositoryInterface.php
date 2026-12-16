@@ -12,7 +12,7 @@ interface PostRepositoryInterface
 
     public function findById(int $id): ?Post;
 
-    public function create(User $user, string $body, ?string $imagePath = null): Post;
+    public function create(User $user, string $body, ?string $imageData = null, ?string $imageMime = null): Post;
 
     public function delete(Post $post): void;
 }

@@ -7,7 +7,7 @@
         <h1>Feed</h1>
         <p>As publicações mais recentes.</p>
 
-        @if (session()->has('user_id'))
+        @if (auth()->check())
             <a class="btn btn-primary" href="{{ route('posts.create') }}">Novo post</a>
         @else
             <p class="auth-note"><a href="{{ route('login') }}">Entre</a> para publicar.</p>

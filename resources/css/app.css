@@ -927,6 +927,12 @@ a.post-card .post-meta {
     padding-top: 0.25rem;
 }
 
+.comment.comment--vanished,
+.replies .comment.comment--vanished {
+    padding: 0;
+    border: 0;
+}
+
 /* details de resposta */
 .reply-box {
     margin-top: 0.55rem;

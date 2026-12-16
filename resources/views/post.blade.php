@@ -34,7 +34,7 @@
     <section class="card" style="margin-top: 1rem;">
         <div class="section-title">
             <h2>Comentários</h2>
-            <span class="count-pill">{{ $post->comments()->count() }}</span>
+            <span class="count-pill">{{ $post->comments()->where('is_deleted', false)->count() }}</span>
         </div>
 
         <div class="comments-list">
@@ -47,7 +47,7 @@
 
         <hr class="divider">
 
-        @if (session()->has('user_id'))
+        @if (auth()->check())
             @if ($errors->any())
                 <div class="alert alert-error">
                     <ul>

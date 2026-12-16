@@ -17,6 +17,11 @@ class CommentPolicy
         return null;
     }
 
+    public function create(User $user): bool
+    {
+        return $user->active;
+    }
+
     public function delete(User $user, Comment $comment): bool
     {
         return $user->id === $comment->user_id;

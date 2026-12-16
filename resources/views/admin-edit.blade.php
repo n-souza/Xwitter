@@ -56,7 +56,7 @@
 
             <div class="form-actions">
                 <button class="btn btn-primary" type="submit">Salvar alterações</button>
-                <a class="btn btn-ghost" href="{{ route('admin.users.index') }}">Cancelar</a>
+                <a class="btn btn-ghost" href="{{ route('admin') }}">Cancelar</a>
             </div>
         </form>
     </div>

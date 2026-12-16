@@ -18,12 +18,12 @@
                 </a>
 
                 <nav class="header-nav" aria-label="Navegação principal">
-                    @if (session()->has('user_id'))
-                        <span class="user-badge" title="{{ session('usuario') }}">{{ session('usuario') }}</span>
+                    @if (auth()->check())
+                        <span class="user-badge" title="{{ auth()->user()->email }}">{{ auth()->user()->email }}</span>
                         <a class="btn btn-ghost btn-sm" href="{{ route('painel') }}">Painel</a>
-                        @if (session('role') === 'admin')
+                        @can('viewAny', App\Models\User::class)
                             <a class="btn btn-ghost btn-sm" href="{{ route('admin') }}">Admin</a>
-                        @endif
+                        @endcan
                         <form method="POST" action="{{ route('logout') }}" class="inline-form">
                             @csrf
                             <button type="submit" class="btn btn-ghost btn-sm">Sair</button>

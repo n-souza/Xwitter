@@ -11,9 +11,11 @@ class PostRepository implements PostRepositoryInterface
 {
     public function all(): Collection
     {
+        // Não carrega `image_data` no feed: a imagem é buscada pela rota posts.image.
         return Post::query()
+            ->select(['id', 'user_id', 'body', 'image_mime', 'created_at', 'updated_at'])
             ->with('user')
-            ->withCount('comments')
+            ->withCount(['comments' => fn ($query) => $query->where('is_deleted', false)])
             ->latest()
             ->get();
     }
@@ -23,12 +25,13 @@ class PostRepository implements PostRepositoryInterface
         return Post::query()->with('user')->find($id);
     }
 
-    public function create(User $user, string $body, ?string $imagePath = null): Post
+    public function create(User $user, string $body, ?string $imageData = null, ?string $imageMime = null): Post
     {
         return Post::create([
             'user_id' => $user->id,
             'body' => $body,
-            'image_path' => $imagePath,
+            'image_data' => $imageData,
+            'image_mime' => $imageData !== null ? $imageMime : null,
         ]);
     }
 

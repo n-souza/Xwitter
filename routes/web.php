@@ -28,12 +28,13 @@ Route::post('/redefinir-senha', [ResetPasswordController::class, 'store'])->name
 Route::middleware(['auth.check', 'account.status'])->group(function () {
     Route::get('/painel', [PainelController::class, 'index'])->name('painel');
 
-    Route::get('/admin/usuarios/{user}/editar', [AdminController::class, 'edit'])->name('admin.users.edit');
-    Route::put('/admin/usuarios/{user}', [AdminController::class, 'update'])->name('admin.users.update');
-
-    Route::get('/admin', [AdminController::class, 'index'])->name('admin');
-    Route::post('/admin/usuarios/{user}/status', [AdminController::class, 'toggleActive'])
-        ->name('admin.users.toggle-active');
+    Route::middleware('check.role:admin')->group(function () {
+        Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+        Route::get('/admin/usuarios/{user}/editar', [AdminController::class, 'edit'])->name('admin.users.edit');
+        Route::put('/admin/usuarios/{user}', [AdminController::class, 'update'])->name('admin.users.update');
+        Route::post('/admin/usuarios/{user}/status', [AdminController::class, 'toggleActive'])
+            ->name('admin.users.toggle-active');
+    });
 
     Route::get('/posts/novo', [PostController::class, 'create'])->name('posts.create');
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
@@ -45,5 +46,6 @@ Route::middleware(['auth.check', 'account.status'])->group(function () {
     Route::delete('/comentarios/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+Route::get('/posts/{post}/imagem', [PostController::class, 'image'])->name('posts.image');
 
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');

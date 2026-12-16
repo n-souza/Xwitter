@@ -17,6 +17,11 @@ class PostPolicy
         return null;
     }
 
+    public function create(User $user): bool
+    {
+        return $user->active;
+    }
+
     public function delete(User $user, Post $post): bool
     {
         return $post->user_id !== null && $user->id === $post->user_id;

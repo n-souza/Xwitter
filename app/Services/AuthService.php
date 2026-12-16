@@ -27,10 +27,6 @@ class AuthService
             return false;
         }
 
-        session()->put('usuario', $user->email);
-        session()->put('user_id', $user->id);
-        session()->put('role', $user->role->value);
-
         Auth::login($user);
 
         return true;

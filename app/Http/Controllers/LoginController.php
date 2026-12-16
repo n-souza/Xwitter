@@ -18,8 +18,10 @@ class LoginController extends Controller
     public function store(LoginRequest $request, AuthService $authService)
     {
         if (! $authService->authenticate($request->toDto())) {
-            return back()->with('erro', 'Email ou senha invalidos');
+            return back()->with('erro', 'E-mail ou senha inválidos');
         }
+
+        $request->session()->regenerate();
 
         return redirect()->route('painel');
     }

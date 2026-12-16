@@ -25,11 +25,18 @@ class CommentRepository implements CommentRepositoryInterface
         if ($comment->replies()->exists()) {
             $comment->is_deleted = true;
             $comment->body = '';
+            $comment->removed_at = now();
             $comment->save();
 
             return;
         }
 
+        $parent = $comment->parent;
+
         $comment->delete();
+
+        if ($parent && $parent->is_deleted && ! $parent->replies()->exists()) {
+            $parent->delete();
+        }
     }
 }

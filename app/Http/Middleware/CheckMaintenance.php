@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +19,7 @@ class CheckMaintenance
             return $next($request);
         }
 
-        if ($request->session()->get('role') === 'admin') {
+        if ($request->user()?->role === UserRole::Admin) {
             return $next($request);
         }
 

@@ -2,31 +2,29 @@
 
 namespace App\Http\Middleware;
 
-use App\Repositories\Contracts\UserRepositoryInterface;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class CheckAccountStatus
 {
     /**
-     * Handle an incoming request.
+     * Encerra a sessão se a conta do usuário logado foi inativada.
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function __construct(private UserRepositoryInterface $userRepository) {}
-
     public function handle(Request $request, Closure $next): Response
     {
-        $userId = $request->session()->get('user_id');
+        $user = $request->user();
 
-        if (! $userId) {
+        if (! $user) {
             return $next($request);
         }
 
-        $user = $this->userRepository->findById($userId);
+        if (! $user->active) {
+            Auth::logout();
 
-        if (! $user || ! $user->active) {
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 

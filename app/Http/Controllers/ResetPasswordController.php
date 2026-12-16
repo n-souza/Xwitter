@@ -32,6 +32,6 @@ class ResetPasswordController extends Controller
             ? redirect()->route('login')->with('status', 'Senha redefinida com sucesso. Entre com a nova senha')
             : back()
                 ->withInput($request->only('email'))
-                ->withErrors(['email' => 'Link invalido ou expirado. Solicite um novo link']);
+                ->withErrors(['email' => 'Link inválido ou expirado. Solicite um novo link.']);
     }
 }

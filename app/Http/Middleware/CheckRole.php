@@ -15,7 +15,7 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if ($request->session()->get('role') !== $role) {
+        if ($request->user()?->role?->value !== $role) {
             abort(403, 'Acesso negado.');
         }
 

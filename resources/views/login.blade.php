@@ -15,6 +15,12 @@
             </div>
         @endif
 
+        @if (session('erro'))
+            <div class="alert alert-error">
+                <p>{{ session('erro') }}</p>
+            </div>
+        @endif
+
         @if ($errors->any())
             <div class="alert alert-error">
                 <ul>

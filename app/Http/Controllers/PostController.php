@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreatePostRequest;
 use App\Models\Post;
 use App\Repositories\Contracts\PostRepositoryInterface;
-use App\Repositories\Contracts\UserRepositoryInterface;
 use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -16,7 +16,6 @@ class PostController extends Controller
 {
     public function __construct(
         private PostRepositoryInterface $postRepository,
-        private UserRepositoryInterface $userRepository,
         private PostService $postService,
     ) {}
 
@@ -59,6 +58,20 @@ class PostController extends Controller
             'comments' => $roots]);
     }
 
+    public function image(Post $post): Response
+    {
+        if (! $post->hasImage() || $post->image_data === null) {
+            abort(404);
+        }
+
+        // A URL leva ?v=updated_at, então o navegador pode guardar a imagem em cache por bastante tempo.
+        return response(base64_decode($post->image_data), 200, [
+            'Content-Type' => $post->image_mime,
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function apiShow(Post $post): JsonResponse
     {
         return response()->json([
@@ -70,18 +83,16 @@ class PostController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', Post::class);
+
         return view('post-create');
     }
 
     public function store(CreatePostRequest $request): RedirectResponse
     {
-        $user = $this->userRepository->findById((int) $request->session()->get('user_id'));
+        $this->authorize('create', Post::class);
 
-        if (! $user) {
-            abort(404);
-        }
-
-        $this->postService->create($user, $request->toDto());
+        $this->postService->create($request->user(), $request->toDto());
 
         return redirect()->route('home')->with('status', 'Post publicado');
     }

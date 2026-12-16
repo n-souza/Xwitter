@@ -7,7 +7,7 @@
     </div>
 
     <div class="card">
-        <p>Logado como: <strong>{{ session('usuario') }}</strong></p>
+        <p>Logado como: <strong>{{ auth()->user()->email }}</strong></p>
         <div class="form-actions">
             <form method="POST" action="{{ route('logout') }}" class="inline-form">
                 @csrf

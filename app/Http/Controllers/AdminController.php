@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
 use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use App\Repositories\Contracts\UserRepositoryInterface;
@@ -32,8 +33,8 @@ class AdminController extends Controller
         $this->userService->toggleActive($user);
 
         return back()->with('status', $user->active
-            ? 'Usuario ativado.'
-            : 'Usuario inativado.');
+            ? 'Usuário ativado.'
+            : 'Usuário inativado.');
     }
 
     public function edit(User $user): View
@@ -42,6 +43,7 @@ class AdminController extends Controller
 
         return view('admin-edit', [
             'user' => $user,
+            'roles' => UserRole::cases(),
         ]);
     }
 
@@ -51,6 +53,6 @@ class AdminController extends Controller
 
         $this->userService->update($user, $request->toDto());
 
-        return redirect()->route('admin')->with('status', 'Usuario atualizado');
+        return redirect()->route('admin')->with('status', 'Usuário atualizado.');
     }
 }

@@ -33,7 +33,7 @@
                     <div class="comment-actions">
                         <a class="btn btn-ghost btn-sm" href="{{ route('admin.users.edit', $usuario) }}">Editar</a>
 
-                        @if (session('user_id') !== $usuario->id)
+                        @if (auth()->id() !== $usuario->id)
                             <form action="{{ route('admin.users.toggle-active', $usuario) }}" method="post" class="inline-form" data-confirm="{{ $usuario->active ? 'Tem certeza que deseja inativar este usuário?' : 'Tem certeza que deseja reativar este usuário?' }}">
                                 @csrf
                                 <button class="btn btn-danger btn-sm" type="submit">
