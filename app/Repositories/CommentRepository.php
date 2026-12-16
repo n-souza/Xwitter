@@ -9,18 +9,27 @@ use App\Repositories\Contracts\CommentRepositoryInterface;
 
 class CommentRepository implements CommentRepositoryInterface
 {
-    public function create(User $user, Post $post, string $body): Comment
+    public function create(User $user, Post $post, string $body, ?int $parent_id = null): Comment
     {
         return $user->comments()
             ->chaperone()
             ->create([
                 'post_id' => $post->id,
                 'body' => $body,
+                'parent_id' => $parent_id,
             ]);
     }
 
     public function delete(Comment $comment): void
     {
+        if($comment->replies()->exists()){
+            $comment->is_deleted = true;
+            $comment->body = '';
+            $comment->save();
+
+            return;
+        }
+
         $comment->delete();
     }
 }

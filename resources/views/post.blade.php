@@ -36,22 +36,7 @@
 
         <div class="comments-list">
             @forelse ($comments as $comment)
-                <div class="comment">
-                    <div class="comment-header">
-                        <strong class="comment-author">{{ $comment->user->name }}</strong>
-                        <small class="comment-time">{{ $comment->created_at->format('d/m/Y H:i') }}</small>
-                    </div>
-                    <p class="comment-body">{{ $comment->body }}</p>
-                    @can('delete', $comment)
-                        <div class="comment-actions">
-                            <form action="{{ route('comments.destroy', $comment) }}" method="POST" data-confirm="Tem certeza que deseja apagar este comentário?">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger">Apagar</button>
-                            </form>
-                        </div>
-                    @endcan
-                </div>
+                @include('comments.thread', ['comment' => $comment, 'post' => $post])
             @empty
                 <p class="empty-state">Nenhum comentário ainda. Seja o primeiro!</p>
             @endforelse

@@ -14,7 +14,7 @@ class CommentService
 
     public function create(User $user, Post $post, CommentDto $dto): Comment
     {
-        return $this->comments->create($user, $post, $dto->body);
+        return $this->comments->create($user, $post, $dto->body, $dto->parentId);
     }
 
     public function delete(Comment $comment): void

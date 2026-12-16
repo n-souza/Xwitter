@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\DTOs\CommentDto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CommentRequest extends FormRequest
 {
@@ -16,13 +17,20 @@ class CommentRequest extends FormRequest
     {
         return new CommentDto(
             body: $this->validated('body'),
+            parentId: $this->validated('parent_id') ? (int) $this->validated('parent_id') : null,
         );
     }
 
     public function rules(): array
     {
+        $post = $this->route('post');
         return [
             'body' => ['required', 'string', 'max:280'],
+            'parent_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('comments', 'id')->where('post_id', $post->id),
+            ],
         ];
     }
 

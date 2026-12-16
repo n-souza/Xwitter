@@ -8,7 +8,7 @@ use App\Models\User;
 
 interface CommentRepositoryInterface
 {
-    public function create(User $user, Post $post, string $body): Comment;
+    public function create(User $user, Post $post, string $body, ?int $parent_id = null): Comment;
 
     public function delete(Comment $comment): void;
 }

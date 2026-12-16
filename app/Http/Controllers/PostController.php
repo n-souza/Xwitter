@@ -31,7 +31,24 @@ class PostController extends Controller
 
     public function show(Post $post): View
     {
-        $comments = $post->comments()->with('user')->latest()->limit(20)->get();
+        $comments = $post->comments()
+            ->with('user')
+            ->oldest()
+            ->get();
+
+            $byParent = $comments->groupBy('parent_id');
+
+            foreach ($comments as $comment) {
+            $comment->setRelation(
+                'replies',
+                $byParent->get($comment->id, collect())->values(),
+            );
+        }
+
+            $roots = $comments
+                ->whereNull('parent_id')
+                ->sortByDesc('created_at')
+                ->values();
 
         defer(function () use ($post) {
             Log::info('post_visualizado', ['post_id' => $post->id]);
@@ -39,7 +56,7 @@ class PostController extends Controller
 
         return view('post', [
             'post' => $post,
-            'comments' => $comments]);
+            'comments' => $roots]);
     }
 
     public function apiShow(Post $post): JsonResponse
