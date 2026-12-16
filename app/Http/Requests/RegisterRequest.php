@@ -33,13 +33,13 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Informe seu nome',
-            'email.required' => 'Informe o email',
-            'email.email' => 'E-mail invalido',
-            'email.unique' => 'Ja existe uma conta com este e-mail',
-            'password.required' => 'Informe a senha',
-            'password.min' => 'A senha deve ter no minimo 8 caracteres',
-            'password.confirmed' => 'As senhas nao conferem',
+            'name.required' => 'Informe seu nome.',
+            'email.required' => 'Informe o e-mail.',
+            'email.email' => 'E-mail inválido.',
+            'email.unique' => 'Já existe uma conta com este e-mail.',
+            'password.required' => 'Informe a senha.',
+            'password.min' => 'A senha deve ter no mínimo 8 caracteres.',
+            'password.confirmed' => 'As senhas não conferem.',
         ];
     }
 }

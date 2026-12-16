@@ -31,11 +31,11 @@ class CreatePostRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.required' => 'Escreva o conteudo do post.',
-            'body.max' => 'O post deve ter no maximo 280 caracteres.',
+            'body.required' => 'Escreva o conteúdo do post.',
+            'body.max' => 'O post deve ter no máximo 280 caracteres.',
             'image.image' => 'O arquivo deve ser uma imagem.',
             'image.mimes' => 'Use uma imagem JPG, PNG ou WebP.',
-            'image.max' => 'A imagem é grande demais, máximo é 2MB',
+            'image.max' => 'A imagem deve ter no máximo 2 MB.',
         ];
     }
 }

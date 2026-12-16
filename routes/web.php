@@ -15,15 +15,15 @@ Route::get('/', [PostController::class, 'index'])->name('home');
 Route::get('/api/post/{post}', [PostController::class, 'apiShow'])->name('api.post');
 
 Route::get('/login', [LoginController::class, 'show'])->name('login');
-Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+Route::post('/login', [LoginController::class, 'store'])->name('login.store')->middleware('throttle:login');
 
 Route::get('/cadastro', [RegisterController::class, 'show'])->name('register');
-Route::post('/cadastro', [RegisterController::class, 'store'])->name('register.store');
+Route::post('/cadastro', [RegisterController::class, 'store'])->name('register.store')->middleware('throttle:auth-forms');
 
 Route::get('/esqueci-senha', [ForgotPasswordController::class, 'show'])->name('password.request');
-Route::post('/esqueci-senha', [ForgotPasswordController::class, 'store'])->name('password.email');
+Route::post('/esqueci-senha', [ForgotPasswordController::class, 'store'])->name('password.email')->middleware('throttle:auth-forms');
 Route::get('/redefinir-senha/{token}', [ResetPasswordController::class, 'show'])->name('password.reset');
-Route::post('/redefinir-senha', [ResetPasswordController::class, 'store'])->name('password.update');
+Route::post('/redefinir-senha', [ResetPasswordController::class, 'store'])->name('password.update')->middleware('throttle:auth-forms');
 
 Route::middleware(['auth.check', 'account.status'])->group(function () {
     Route::get('/painel', [PainelController::class, 'index'])->name('painel');
@@ -32,8 +32,8 @@ Route::middleware(['auth.check', 'account.status'])->group(function () {
     Route::put('/admin/usuarios/{user}', [AdminController::class, 'update'])->name('admin.users.update');
 
     Route::get('/admin', [AdminController::class, 'index'])->name('admin');
-    Route::post('/admin/usuarios/{user}/status', [AdminController::class,
-        'toggleActive'])->name('admin.users.toggle');
+    Route::post('/admin/usuarios/{user}/status', [AdminController::class, 'toggleActive'])
+        ->name('admin.users.toggle-active');
 
     Route::get('/posts/novo', [PostController::class, 'create'])->name('posts.create');
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');

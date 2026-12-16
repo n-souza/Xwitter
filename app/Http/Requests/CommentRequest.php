@@ -38,8 +38,8 @@ class CommentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.required' => 'Escreva um comentario.',
-            'body.max' => 'O comentario pode ter no maximo 280 caracteres.',
+            'body.required' => 'Escreva um comentário.',
+            'body.max' => 'O comentário pode ter no máximo 280 caracteres.',
         ];
     }
 }

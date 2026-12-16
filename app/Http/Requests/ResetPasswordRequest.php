@@ -23,12 +23,12 @@ class ResetPasswordRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'token.required' => 'Link invalido. Solicite um novo link',
-            'email.required' => 'Informe o email',
-            'email.email' => 'E-mail invalido',
-            'password.required' => 'Informe a senha',
-            'password.min' => 'A senha deve ter no minimo 8 caracteres',
-            'password.confirmed' => 'As senhas nao conferem',
+            'token.required' => 'Link inválido. Solicite um novo link.',
+            'email.required' => 'Informe o e-mail.',
+            'email.email' => 'E-mail inválido.',
+            'password.required' => 'Informe a senha.',
+            'password.min' => 'A senha deve ter no mínimo 8 caracteres.',
+            'password.confirmed' => 'As senhas não conferem.',
         ];
     }
 }

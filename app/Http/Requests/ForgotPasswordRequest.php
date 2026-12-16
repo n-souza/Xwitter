@@ -22,7 +22,7 @@ class ForgotPasswordRequest extends FormRequest
     {
         return [
             'email.required' => 'Informe seu e-mail.',
-            'email.email' => 'Informe um e-mail valido.',
+            'email.email' => 'Informe um e-mail válido.',
         ];
     }
 }

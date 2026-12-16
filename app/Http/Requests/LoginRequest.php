@@ -31,9 +31,9 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Informe o email',
-            'email.email' => 'E-mail invalido',
-            'password.required' => 'Informe a senha',
+            'email.required' => 'Informe o e-mail.',
+            'email.email' => 'E-mail inválido.',
+            'password.required' => 'Informe a senha.',
         ];
     }
 }
